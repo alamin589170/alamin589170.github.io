@@ -1,70 +1,133 @@
-<!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FTP Stream — ডাউনলোড</title>
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FTP Stream — মোবাইল, TV ও PC ডাউনলোড</title>
+<meta name="description" content="FTP Stream: লাইভ টিভি, BDIX/FTP সার্ভার, OTT, সিনেমা, সিরিজ, পরিষ্কার ইউটিউব। সম্পূর্ণ ফ্রি, বিজ্ঞাপনহীন, ভয়েস সার্চসহ।">
 <style>
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: #0b1220;
-    color: #e8eef7;
-    font-family: sans-serif;
-    text-align: center;
-    padding: 48px 20px;
-  }
-  h1 { font-size: 64px; margin: 0 0 8px; color: #38bdf8; }
-  .ver { font-size: 34px; color: #fbbf24; margin: 0 0 40px; }
-  #dlBtn {
-    display: inline-block;
-    background: #0284c7;
-    color: #fff;
-    border: none;
-    border-radius: 16px;
-    font-size: 44px;
-    font-weight: bold;
-    padding: 28px 64px;
-    cursor: pointer;
-    text-decoration: none;
-  }
-  .note { font-size: 30px; margin-top: 36px; color: #fbbf24; }
-  .steps { font-size: 30px; line-height: 1.8; margin-top: 48px; color: #cbd5e1; text-align: left; display: inline-block; }
-  .sep { border: none; border-top: 2px solid #1e293b; margin: 64px auto 48px; max-width: 720px; }
-  h2 { font-size: 56px; margin: 0 0 8px; color: #f87171; }
-  #ytBtn {
-    display: inline-block;
-    background: #dc2626;
-    color: #fff;
-    border: none;
-    border-radius: 16px;
-    font-size: 44px;
-    font-weight: bold;
-    padding: 28px 64px;
-    cursor: pointer;
-    text-decoration: none;
-  }
-</style>
-</head>
-<body>
-  <h1>FTP Stream</h1>
-  <p class="ver">সর্বশেষ সংস্করণ: v7.61</p>
-  <a id="dlBtn" href="https://github.com/alamin589170/k-learn-studio/releases/download/ftp-v7.61/ftp-app-v7.61.apk" download="ftp-app-v7.61.apk">ডাউনলোড করুন</a>
-  <p class="note">স্থায়ী লিংক — এই লিংকের মেয়াদ শেষ হবে না।</p>
-  <div class="steps">
-    ১. ডাউনলোড শেষ হলে ফাইলটি খুলুন<br>
-    ২. <b>Install</b> চাপুন<br>
-    ৩. টিভি চাইলে <b>“Install unknown apps”</b> অনুমতি দিন
-  </div>
-  <hr class="sep">
-  <h2>টিভি YouTube</h2>
-  <p class="ver">সর্বশেষ সংস্করণ: v1.0</p>
-  <a id="ytBtn" href="https://github.com/alamin589170/k-learn-studio/releases/download/tv-youtube-v1.0/tv-youtube-v1.0.apk" download="tv-youtube-v1.0.apk">ডাউনলোড করুন</a>
-  <p class="note">শুধু টিভি YouTube — খুললেই YouTube আসবে।</p>
-  <hr class="sep">
-  <h2>FTP Stream Launcher</h2>
-  <p class="ver">সর্বশেষ সংস্করণ: v2.15</p>
-  <a id="launcherBtn" href="https://github.com/alamin589170/k-learn-studio/releases/download/ftp-launcher-v2.15/ftp-launcher-v2.15.apk" download="ftp-launcher-v2.15.apk">ডাউনলোড করুন</a>
-  <p class="note">টিভির হোমস্ক্রিন — ইনস্টল করে ডিফল্ট হোম বেছে নিলে টিভি চালু হলেই এটাই আসবে।</p>
-</body>
-</html>
+:root{--bg:#070a12;--surface:#101625;--surface2:#161e33;--border:#26314f;--text:#f4f6ff;--muted:#a9b4d0;--gold:#f5c451;--cyan:#38d6e8;--green:#3ddc84;--r:20px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#1d2b52,transparent),var(--bg);color:var(--text);font-family:system-ui,"Noto Sans Bengali",sans-serif}
+a{color:inherit}.wrap{max-width:1080px;margin:auto;padding:0 18px 70px}
+header{position:sticky;top:0;z-index:9;background:rgba(7,10,18,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.top{max-width:1080px;margin:auto;padding:12px 18px;display:flex;gap:14px;align-items:center}
+.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--gold),#ff8a3d);display:grid;place-items:center;font-size:22px;color:#14100a;font-weight:900}
+.brand{font-weight:900;font-size:20px}.pill{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:4px 11px;font-size:12px;color:var(--gold);font-weight:800}
+nav{margin-left:auto;display:flex;gap:16px;font-size:14px;color:var(--muted)}nav a{text-decoration:none}nav a:hover{color:#fff}
+@media(max-width:700px){nav{display:none}}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center;padding:52px 0 30px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.live{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--border);background:var(--surface);padding:6px 12px;border-radius:999px;font-size:13px;color:var(--green);font-weight:800}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+h1{font-size:clamp(36px,6vw,60px);line-height:1.08;margin:16px 0 12px}h1 span{color:var(--gold)}
+.sub{color:var(--muted);font-size:17px;line-height:1.65;max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 14px}
+.btn{text-decoration:none;border-radius:16px;padding:15px 20px;font-weight:900;border:1px solid var(--border);background:var(--surface2)}
+.btn small{display:block;font-weight:700;color:var(--muted);font-size:12px;margin-top:2px}
+.btn.primary{background:linear-gradient(135deg,var(--gold),#ff9a3d);color:#191106;border:0;box-shadow:0 14px 34px -12px rgba(245,196,81,.65)}
+.btn.primary small{color:#5a430f}.btn:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.trust{display:flex;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:13px}.trust span{border:1px solid var(--border);border-radius:999px;padding:5px 10px;background:rgba(16,22,37,.7)}
+.phone{margin:auto;width:min(300px,86vw);aspect-ratio:9/18.5;border-radius:38px;padding:11px;background:linear-gradient(160deg,#39415e,#11172a);box-shadow:0 34px 70px -24px #000}
+.screen{height:100%;border-radius:29px;background:linear-gradient(180deg,#0d1528,#070a12);padding:20px 16px;overflow:hidden}
+.screen .slogo{font-weight:900;font-size:19px}.screen .slogo b{color:var(--gold)}
+.search{margin:16px 0;background:#1a2340;border:1px solid var(--border);border-radius:999px;padding:11px 14px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between}
+.heroCard{height:132px;border-radius:18px;background:linear-gradient(135deg,#27407c,#0e7490);padding:14px;display:flex;flex-direction:column;justify-content:flex-end;font-weight:900}
+.row{display:flex;gap:10px;margin-top:14px}.mini{flex:1;height:86px;border-radius:14px;padding:10px;font-size:12px;font-weight:800;display:flex;align-items:flex-end}
+.m1{background:linear-gradient(150deg,#7c2d4e,#312e81)}.m2{background:linear-gradient(150deg,#14532d,#0f766e)}.m3{background:linear-gradient(150deg,#713f12,#9a3412)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}.chips span{font-size:11px;font-weight:800;background:#1a2340;border:1px solid var(--border);padding:5px 9px;border-radius:999px;color:#dbe4ff}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:26px 0 54px}@media(max-width:680px){.metrics{grid-template-columns:1fr 1fr}}
+.metric{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px}.metric b{font-size:24px;display:block}.metric span{color:var(--muted);font-size:13px}
+section{padding:8px 0 52px;scroll-margin-top:76px}.kicker{color:var(--cyan);font-weight:900;letter-spacing:.1em;font-size:12px;text-transform:uppercase}
+h2{font-size:clamp(26px,4vw,38px);margin:8px 0}.lead{color:var(--muted);line-height:1.65;max-width:650px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:22px}@media(max-width:820px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px}.card .ic{font-size:27px}.card h3{margin:10px 0 7px}.card p,.card li{color:var(--muted);line-height:1.6;font-size:14.5px}.card ul{padding-left:19px;margin:8px 0}
+.screens{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:22px}@media(max-width:820px){.screens{grid-template-columns:1fr}}
+.shot{border-radius:var(--r);border:1px solid var(--border);padding:20px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(155deg,#1c2a52,#0b1020)}
+.shot:nth-child(2){background:linear-gradient(155deg,#3b1d52,#0b1020)}.shot:nth-child(3){background:linear-gradient(155deg,#0f3d3a,#0b1020)}
+.shot:nth-child(4){background:linear-gradient(155deg,#4a2c12,#0b1020)}.shot:nth-child(5){background:linear-gradient(155deg,#123a5c,#0b1020)}.shot:nth-child(6){background:linear-gradient(155deg,#3d1230,#0b1020)}
+.shot b{font-size:19px}.shot p{color:#c6cfe8;line-height:1.55;font-size:14px;margin:6px 0 0}
+.notice{display:none;border:1px solid #6b5518;background:#241b08;color:#ffe9b0;border-radius:16px;padding:15px 18px;margin:18px 0;line-height:1.55}
+details{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:16px 18px;margin-top:10px}summary{font-weight:900;cursor:pointer}details p{color:var(--muted);line-height:1.65}
+footer{border-top:1px solid var(--border);color:var(--muted);padding:26px 0;font-size:14px;line-height:1.7}
+</style></head><body>
+<header><div class="top"><div class="logo">▶</div><div class="brand">FTP Stream</div><span class="pill" id="verPill">v7.63</span>
+<nav><a href="#features">সুবিধা</a><a href="#screens">স্ক্রিন</a><a href="#download">ডাউনলোড</a><a href="#install">ইনস্টল</a><a href="#faq">প্রশ্নোত্তর</a></nav></div></header>
+<div class="wrap">
+<div class="notice" id="notice"></div>
+<div class="hero"><div>
+<span class="live"><span class="dot"></span> সম্পূর্ণ ফ্রি • বিজ্ঞাপনহীন</span>
+<h1>লাইভ টিভি, সিনেমা ও সার্ভার — <span>এক অ্যাপেই</span></h1>
+<p class="sub">BDIX/FTP সার্ভার, বাংলাদেশি OTT, লাইভ টিভি ও অনুষ্ঠানসূচি, সিনেমা, সিরিজ আর শর্টস-মুক্ত পরিষ্কার ইউটিউব। মাইক্রোফোনে ভয়েস সার্চ, বাংলা সাবটাইটেল ফাইল, স্পিড ও সাউন্ড বুস্টসহ।</p>
+<div class="cta">
+<a class="btn primary" href="https://github.com/alamin589170/k-learn-studio/releases/download/ftp-v7.63/ftp-app-v7.63.apk">⬇ মোবাইল অ্যাপ v7.63<small>Android ফোনের জন্য • APK</small></a>
+<a class="btn" href="https://github.com/alamin589170/k-learn-studio/releases/download/ftp-launcher-v2.17/ftp-launcher-v2.17.apk">📺 TV লঞ্চার v2.17<small>Android TV • রিমোট-বান্ধব</small></a>
+<a class="btn" href="https://github.com/alamin589170/k-learn-studio/releases/download/ftp-pc-v1.3/FTP-Stream-PC-v1.3.exe">💻 PC v1.3<small>Windows • ইনস্টল ছাড়াই চলবে</small></a>
+</div>
+<div class="trust"><span>✓ কোনো সাবস্ক্রিপশন নেই</span><span>✓ অ্যাপে বিজ্ঞাপন নেই</span><span>✓ লগইন ছাড়া সার্ভার</span><span>✓ নিজে নিজে আপডেট</span><span>✓ পরিবার-নিরাপদ</span></div>
+</div>
+<div class="phone" aria-hidden="true"><div class="screen">
+<div class="slogo">FTP <b>Stream</b></div>
+<div class="search"><span>সিনেমা, চ্যানেল খুঁজুন…</span><span>🎤</span></div>
+<div class="heroCard">▶ লাইভ টিভি<br><small style="color:#dbeafe">দুটি হিরো একসাথে চলবে</small></div>
+<div class="row"><div class="mini m1">সিনেমা</div><div class="mini m2">সিরিজ</div><div class="mini m3">OTT</div></div>
+<div class="chips"><span>🎤 ভয়েস সার্চ</span><span>🚫 বিজ্ঞাপনহীন</span><span>CC সাবটাইটেল</span><span>⬇ ডাউনলোড</span><span>★ আমার লিস্ট</span><span>▶ চালিয়ে যান</span></div>
+</div></div></div>
+<div class="metrics">
+<div class="metric"><b>411+</b><span>লাইভ টিভি চ্যানেল</span></div>
+<div class="metric"><b>0 টাকা</b><span>সম্পূর্ণ ফ্রি, সাবস্ক্রিপশন নেই</span></div>
+<div class="metric"><b>3 প্ল্যাটফর্ম</b><span>মোবাইল • Android TV • PC</span></div>
+<div class="metric"><b>🎤 ভয়েস</b><span>বাংলায় বলে খুঁজুন</span></div>
+</div>
+<section id="features"><div class="kicker">সব সুবিধা</div><h2>একটাও বাদ নয়</h2>
+<p class="lead">দেখা, খোঁজা, ডাউনলোড, পরে দেখা — প্রতিটা অপশন এক জায়গায়।</p>
+<div class="grid">
+<div class="card"><div class="ic">🎤</div><h3>ভয়েস সার্চ</h3><p>মাইক্রোফোন বাটনে চাপ দিয়ে বাংলায় বললেই সিনেমা, চ্যানেল বা সার্ভার খুঁজে দেবে। হোম, সার্চ, প্রোফাইল ও সেটিংস — সব জায়গায় মাইক।</p></div>
+<div class="card"><div class="ic">🚫</div><h3>বিজ্ঞাপনহীন (Adless)</h3><p>অ্যাপের ভিতরে কোনো বিজ্ঞাপন নেই। ওয়েব পেজের বিজ্ঞাপন/ট্র্যাকার আটকানোর ব্যবস্থা চালু থাকে, সেটিংস থেকে বন্ধ/চালু করা যায়।</p></div>
+<div class="card"><div class="ic">📺</div><h3>লাইভ টিভি + সূচি</h3><p>বাংলাদেশি, ভারতীয় বাংলা, সিনেমা, খেলা ও ধর্মীয় চ্যানেল। অনুষ্ঠানসূচি (EPG), ফেভারিট চ্যানেল, বিকল্প সার্ভার/কোয়ালিটি বাছাই।</p></div>
+<div class="card"><div class="ic">🎬</div><h3>সিনেমা, সিরিজ, OTT, FTP</h3><p>আলাদা আলাদা কার্ডে সাজানো — কখনো মিশবে না। শুধু চলমান ও লগইন-ছাড়া সার্ভার দেখায়, মৃত সার্ভার নিজে সরে যায়।</p></div>
+<div class="card"><div class="ic">▶️</div><h3>প্লেয়ারের সব অপশন</h3><p>CC সাবটাইটেল (.srt/.vtt), 0.5x–2x স্পিড, 200% পর্যন্ত সাউন্ড বুস্ট, অডিও/ডাব ট্র্যাক, কোয়ালিটি, PiP, জেসচারে ব্রাইটনেস/ভলিউম, Auto Fit ও জুম।</p></div>
+<div class="card"><div class="ic">⬇</div><h3>অফলাইন ডাউনলোড</h3><p>ফাইল ডাউনলোড করে পরে ইন্টারনেট ছাড়া দেখুন। ডাউনলোড তালিকা প্রোফাইল ও সেটিংসে।</p></div>
+<div class="card"><div class="ic">★</div><h3>আমার লিস্ট ও ফেভারিট</h3><p>পছন্দের চ্যানেল ও কনটেন্ট সেভ করে রাখুন, এক চাপে ফিরে যান।</p></div>
+<div class="card"><div class="ic">🕘</div><h3>চালিয়ে যান ও হিস্ট্রি</h3><p>যেখানে থেমেছিলেন সেখান থেকেই আবার শুরু। সম্প্রতি দেখা সবকিছু হিস্ট্রিতে।</p></div>
+<div class="card"><div class="ic">⏰</div><h3>রিমাইন্ডার</h3><p>15/30/60 মিনিট পর মনে করিয়ে দেবে — খেলা বা অনুষ্ঠান মিস নয়।</p></div>
+<div class="card"><div class="ic">🛡</div><h3>পরিবার-নিরাপদ</h3><p>Family-Safe চালু থাকলে আপত্তিকর ফলাফল আসে না। ইউটিউব শর্টস/রিলস-মুক্ত ও পরিষ্কার — বাচ্চাদের জন্য নিরাপদ।</p></div>
+<div class="card"><div class="ic">🔎</div><h3>Explore ও ট্রেন্ডিং</h3><p>বাংলা নাটক, 2026/2025 সিনেমা, হিন্দি/বাংলা ডাব, Anime, K-Drama, লাইভ খেলা, Top Rated — এক চাপে খোঁজা।</p></div>
+<div class="card"><div class="ic">👤</div><h3>প্রোফাইল ও সেটিংস</h3><p>ভয়েস সার্চ, চালিয়ে যান, ফেভারিট, হিস্ট্রি, ডাউনলোড, রিমাইন্ডার, Family-Safe, Adless, থিম, আপডেট — সব অপশন সাজানো।</p></div>
+</div></section>
+<section id="screens"><div class="kicker">স্ক্রিন</div><h2>অ্যাপের ভিতরে যা যা</h2>
+<div class="screens">
+<div class="shot"><b>🏠 হোম</b><p>লাইভ টিভি প্যানেল, দুটি হিরো একসাথে, Trending, অনুষ্ঠানসূচি, তার নিচে সব সার্ভার।</p></div>
+<div class="shot"><b>▶ প্লেয়ার</b><p>CC, স্পিড, বুস্ট, অডিও, কোয়ালিটি, ফেভারিট, ডাউনলোড, রিমাইন্ডার — সব বাটন হাতের কাছে।</p></div>
+<div class="shot"><b>🏆 ট্রেন্ডিং / Top Rated</b><p>জনপ্রিয় ও সেরা রেটিংয়ের সারি, বড় সিনেমাটিক কার্ডে।</p></div>
+<div class="shot"><b>🔎 Explore / ভয়েস সার্চ</b><p>মাইকে বলুন বা ট্রেন্ডিং, জনরা ও সালের চিপে চাপ দিন।</p></div>
+<div class="shot"><b>⬇ অফলাইন ভল্ট</b><p>ডাউনলোড করা ফাইল এক জায়গায়, ইন্টারনেট ছাড়াই চলবে।</p></div>
+<div class="shot"><b>👤 প্রোফাইল</b><p>চালিয়ে যান, আমার লিস্ট, হিস্ট্রি, রিমাইন্ডার, Family-Safe, Adless ও সেটিংস।</p></div>
+</div></section>
+<section id="download"><div class="kicker">ডাউনলোড</div><h2>আপনার ডিভাইস বেছে নিন</h2>
+<div class="grid">
+<div class="card"><div class="ic">📱</div><h3>Android মোবাইল v7.63</h3><ul><li>ভয়েস সার্চ ও মাইক</li><li>PiP, জেসচার, পিঞ্চ জুম</li><li>ডাউনলোড ও অফলাইন দেখা</li><li>নিজে নিজে আপডেট</li></ul>
+<a class="btn primary" style="display:inline-block" href="https://github.com/alamin589170/k-learn-studio/releases/download/ftp-v7.63/ftp-app-v7.63.apk">⬇ মোবাইল APK ডাউনলোড</a></div>
+<div class="card"><div class="ic">📺</div><h3>Android TV লঞ্চার v2.17</h3><ul><li>রিমোটের সোনালি সিলেকশন সব পেজে</li><li>টিভির সব অ্যাপস এক সারিতে</li><li>হোম বাটনে ফিরে আসে</li><li>বড় লেখা, বড় কার্ড</li></ul>
+<a class="btn primary" style="display:inline-block" href="https://github.com/alamin589170/k-learn-studio/releases/download/ftp-launcher-v2.17/ftp-launcher-v2.17.apk">⬇ TV লঞ্চার ডাউনলোড</a></div>
+<div class="card"><div class="ic">💻</div><h3>Windows PC v1.3</h3><ul><li>ইনস্টল ছাড়াই চলবে (portable)</li><li>কীবোর্ড শর্টকাট: Space, F, M, তীর চিহ্ন</li><li>CC, স্পিড, বুস্ট, কোয়ালিটি</li><li>ভয়েস সার্চ (ব্রাউজার সাপোর্ট থাকলে)</li></ul>
+<a class="btn primary" style="display:inline-block" href="https://github.com/alamin589170/k-learn-studio/releases/download/ftp-pc-v1.3/FTP-Stream-PC-v1.3.exe">⬇ PC সংস্করণ ডাউনলোড</a></div>
+</div></section>
+<section id="install"><div class="kicker">ইনস্টল</div><h2>সহজে বসান</h2>
+<div class="grid">
+<div class="card"><h3>📱 মোবাইলে</h3><p>1) APK ডাউনলোড করুন<br>2) ফাইলে চাপ দিন<br>3) “অজানা উৎস” অনুমতি চাইলে Allow দিন<br>4) Install চাপুন — আগের ডেটা থেকে যাবে</p></div>
+<div class="card"><h3>📺 টিভিতে</h3><p>1) টিভির ব্রাউজারে এই পেজ খুলুন<br>2) TV লঞ্চার ডাউনলোড করুন<br>3) Install করে খুলুন<br>4) চাইলে ডিফল্ট হোম হিসেবে বেছে নিন</p></div>
+<div class="card"><h3>💻 PC-তে</h3><p>1) exe ডাউনলোড করুন<br>2) ডাবল-ক্লিক করুন<br>3) SmartScreen এলে “More info → Run anyway”<br>4) 64-bit Windows লাগবে</p></div>
+</div></section>
+<section id="faq"><div class="kicker">প্রশ্নোত্তর</div><h2>সাধারণ প্রশ্ন</h2>
+<details><summary>অ্যাপটা কি সত্যিই ফ্রি? বিজ্ঞাপন আছে?</summary><p>হ্যাঁ, সম্পূর্ণ ফ্রি, কোনো সাবস্ক্রিপশন নেই এবং অ্যাপের ভিতরে বিজ্ঞাপন নেই। ওয়েব পেজের বিজ্ঞাপন আটকানোর ব্যবস্থাও চালু থাকে। তবে ইউটিউবের ভিডিওর ভিতরের বিজ্ঞাপন কোনো অ্যাপই আটকাতে পারে না।</p></details>
+<details><summary>ভয়েস সার্চ কীভাবে কাজ করে?</summary><p>মাইক্রোফোন বাটনে চাপ দিয়ে বাংলায় বলুন। ফোন/টিভিতে ভয়েস চেনার সুবিধা ও মাইক থাকতে হবে; না থাকলে অ্যাপ সেটা জানিয়ে টাইপ করে খোঁজার জায়গা খুলে দেবে।</p></details>
+<details><summary>বাংলা সাবটাইটেল কীভাবে পাব?</summary><p>প্লেয়ারে CC বাটনে চাপ দিয়ে নিজের .srt/.vtt সাবটাইটেল ফাইল বেছে নিন — বাংলা ফাইল হলে সরাসরি দেখাবে।</p></details>
+<details><summary>আপডেট এলে আবার ডাউনলোড করতে হবে?</summary><p>মোবাইল ও TV অ্যাপ নিজে নিজে আপডেট হয়ে যায়। এই পেজের লিংকও সবসময় সর্বশেষ সংস্করণ দেয়।</p></details>
+<details><summary>মোবাইল আর TV সংস্করণের পার্থক্য কী?</summary><p>সুবিধা একই। TV লঞ্চারে রিমোট-বান্ধব বড় ইন্টারফেস, টিভির সব অ্যাপসের সারি এবং হোম বাটনের সুবিধা বাড়তি।</p></details>
+</section>
+<footer>FTP Stream — মোবাইল v7.63 • TV লঞ্চার v2.17 • PC v1.3<br>সম্পূর্ণ ফ্রি ও বিজ্ঞাপনহীন। সার্ভার চলা নির্ভর করে আপনার ইন্টারনেট ও সার্ভারের উপর।</footer>
+</div>
+<script>
+fetch('config.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(c){if(!c)return;
+if(c.mobileLatestVersionName)document.getElementById('verPill').textContent='v'+c.mobileLatestVersionName;
+var n=document.getElementById('notice');
+if(c.maintenanceMode){n.style.display='block';n.innerHTML='<b>'+(c.maintenanceTitle||'রক্ষণাবেক্ষণ')+'</b><br>'+(c.maintenanceMessage||'');}
+else if(c.noticeEnabled&&c.noticeMessage){n.style.display='block';n.innerHTML='<b>'+(c.noticeTitle||'')+'</b><br>'+c.noticeMessage;}
+}).catch(function(){});
+</script></body></html>
