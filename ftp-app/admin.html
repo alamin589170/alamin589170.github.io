@@ -32,8 +32,8 @@ input[type=checkbox]{width:24px;height:24px;accent-color:var(--gold)}
 <span style="margin-left:auto"></span><button class="btn2" onclick="loadConfig()">↻ আবার লোড</button></div></header>
 <div class="wrap">
 <div class="stats">
-<div class="stat"><span>মোবাইল সংস্করণ</span><b id="stMobile">v7.68</b><small>অটো-আপডেট ম্যানিফেস্ট থেকে</small></div>
-<div class="stat"><span>TV লঞ্চার</span><b id="stTv">v2.22</b><small>Android TV</small></div>
+<div class="stat"><span>মোবাইল সংস্করণ</span><b id="stMobile">v7.69</b><small>অটো-আপডেট ম্যানিফেস্ট থেকে</small></div>
+<div class="stat"><span>TV লঞ্চার</span><b id="stTv">v2.23</b><small>Android TV</small></div>
 <div class="stat"><span>অ্যাপের অবস্থা</span><b id="stState" class="ok">চলছে</b><small id="stSub">config.json সিঙ্ক আছে</small></div>
 </div>
 
@@ -98,8 +98,8 @@ function $(id){return document.getElementById(id)}
 function setStatus(m,ok){var s=$('status');s.textContent=m;s.className=ok?'ok':''}
 function fill(){
  if(!cfg)return;
- $('stMobile').textContent='v'+(cfg.mobileLatestVersionName||'7.68');
- $('stTv').textContent='v'+(cfg.tvLatestVersionName||'2.22');
+ $('stMobile').textContent='v'+(cfg.mobileLatestVersionName||'7.69');
+ $('stTv').textContent='v'+(cfg.tvLatestVersionName||'2.23');
  $('stState').textContent=cfg.maintenanceMode?'রক্ষণাবেক্ষণ':'চলছে';
  $('stState').className=cfg.maintenanceMode?'err':'ok';
  ['featuredShelfTitle','noticeTitle','noticeActionLabel','noticeMessage','noticeActionUrl','maintenanceTitle','maintenanceMessage','supportLabel','supportUrl','mobileLatestVersionName','tvLatestVersionName','pcLatestVersionName','updateMessage'].forEach(function(k){if($(k))$(k).value=cfg[k]||''});
