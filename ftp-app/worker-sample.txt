@@ -1,0 +1,55 @@
+FTP Stream — Cloudflare Worker নমুনা কাঠামো (শুধু ডকুমেন্ট, ডিপ্লয় করা হয়নি)
+=====================================================================
+অ্যাকাউন্ট ছাড়া Worker ডিপ্লয় করা যায় না। ভবিষ্যতে নিজের Cloudflare
+অ্যাকাউন্ট খুললে এই কাঠামো অনুযায়ী বানানো যাবে। সব ডেটা নিজের বৈধ
+সার্ভার/লিংকের; কোনো থার্ড-পার্টি মুভি সোর্স নয়।
+
+নমুনা config.json (Worker-এর পাশে/রিপোতে রাখা যায়):
+{
+  "appName": "FTP Stream",
+  "configVersion": "1",
+  "noticeTitle": "FTP Stream",
+  "noticeMessage": "",
+  "bannerText": "",
+  "featuredTitle": "",
+  "epgMobile": false,
+  "epgTv": true,
+  "posterSize": 1.0,
+  "cardStyle": "poster",
+  "servers": [
+    {"name": "আমার সার্ভার", "url": "https://example.com"}
+  ]
+}
+
+API রেসপন্স ফরম্যাট (সব JSON):
+GET /api/v1/home
+  {"featured": {"title": "", "message": ""},
+   "rows": [{"title": "Trending Now", "items": [Item]},
+            {"title": "OTT", "items": [Item]},
+            {"title": "Cinema", "items": [Item]},
+            {"title": "Series", "items": [Item]},
+            {"title": "FTP সার্ভার", "items": [Item]}]}
+  Item = {"id": "own-1", "name": "নাম", "url": "https://…",
+          "category": "OTT|Cinema|Series|FTP",
+          "poster": "https://…/poster.jpg"}
+
+GET /api/v1/catalog?category=cinema&page=1
+  {"category": "cinema", "page": 1, "items": [Item]}
+
+GET /api/v1/search?q=নাম
+  {"query": "নাম", "items": [Item]}
+
+GET /api/v1/details?id=own-1
+  {"id": "own-1", "name": "নাম", "category": "Cinema",
+   "overview": "নিজের বিবরণ", "poster": "https://…",
+   "backdrop": "https://…", "episodes": []}
+  (পর্বের তালিকা শুধু আসল ডেটা থাকলে)
+
+GET /api/v1/stream?id=own-1
+  {"id": "own-1", "url": "https://নিজের-সার্ভার/…"}
+  শুধু নিজের FTP/HTTP/লোকাল সার্ভারের URL রিজলভ করা হবে;
+  অন্য কোনো সাইটের স্ট্রিম টানা হবে না।
+
+নোট: এখন অ্যাপ সরাসরি GitHub-এর data/ftp-config.json পড়ে
+(notice/banner/featured/সার্ভার/লেআউট ফ্ল্যাগ) — Worker ছাড়াই
+ছোট বদলে APK লাগে না। Worker এলে একই ফরম্যাটে বদলে নেওয়া যাবে।
