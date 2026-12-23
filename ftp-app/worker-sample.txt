@@ -1,4 +1,4 @@
-FTP Stream — Cloudflare Worker নমুনা কাঠামো (শুধু ডকুমেন্ট, ডিপ্লয় করা হয়নি)
+AS Stream — Cloudflare Worker নমুনা কাঠামো (শুধু ডকুমেন্ট, ডিপ্লয় করা হয়নি)
 =====================================================================
 অ্যাকাউন্ট ছাড়া Worker ডিপ্লয় করা যায় না। ভবিষ্যতে নিজের Cloudflare
 অ্যাকাউন্ট খুললে এই কাঠামো অনুযায়ী বানানো যাবে। সব ডেটা নিজের বৈধ
@@ -6,9 +6,9 @@ FTP Stream — Cloudflare Worker নমুনা কাঠামো (শুধ�
 
 নমুনা config.json (Worker-এর পাশে/রিপোতে রাখা যায়):
 {
-  "appName": "FTP Stream",
+  "appName": "AS Stream",
   "configVersion": "1",
-  "noticeTitle": "FTP Stream",
+  "noticeTitle": "AS Stream",
   "noticeMessage": "",
   "bannerText": "",
   "featuredTitle": "",

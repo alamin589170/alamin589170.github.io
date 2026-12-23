@@ -1,5 +1,5 @@
 {
-  "appName": "FTP Stream",
+  "appName": "AS Stream",
   "defaultSource": "own",
   "featuredShelfTitle": "বাছাই করা",
   "features": {
@@ -27,18 +27,18 @@
     "ftp",
     "youtube"
   ],
-  "latestVersionCode": 147,
-  "latestVersionName": "7.100",
+  "latestVersionCode": 148,
+  "latestVersionName": "7.101",
   "maintenanceMessage": "কিছুক্ষণ পর আবার চেষ্টা করুন।",
   "maintenanceMode": false,
   "maintenanceTitle": "সাময়িক রক্ষণাবেক্ষণ",
-  "mobileLatestVersionCode": 147,
-  "mobileLatestVersionName": "7.100",
+  "mobileLatestVersionCode": 148,
+  "mobileLatestVersionName": "7.101",
   "noticeActionLabel": "ডাউনলোড",
   "noticeActionUrl": "https://alamin589170.github.io/ftp-app/",
   "noticeEnabled": true,
   "noticeMessage": "মোবাইল, Android TV লঞ্চার ও PC — সম্পূর্ণ ফ্রি, বিজ্ঞাপনহীন।",
-  "noticeTitle": "FTP Stream v7.100",
+  "noticeTitle": "AS Stream v7.101",
   "pcLatestVersionName": "1.13",
   "pinnedHero": [],
   "pinnedShelf": [],
@@ -53,7 +53,7 @@
   "tvLatestVersionCode": 38,
   "tvLatestVersionName": "2.27",
   "updateMessage": "ISP-র হোম পেজ বাদ — শুধু আসল BDIX FTP/মিডিয়া সার্ভার (ICC FTP, Planet FTP, Cinema Bazar, KhulnaPlex)। কার্ডে চাপ দিলেই সরাসরি সাইট খুলবে, মাঝখানে Play/আমার লিস্ট নেই।",
-  "updateTitle": "FTP Stream নতুন আপডেট",
+  "updateTitle": "AS Stream নতুন আপডেট",
   "updateUrl": "https://alamin589170.github.io/ftp-app/",
   "pcDownloadUrl": "https://drive.google.com/file/d/1unJonqqiJgEOghJc2Or6iqYoFEUb_6lt/view?usp=drivesdk"
 }

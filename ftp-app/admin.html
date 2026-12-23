@@ -1,5 +1,5 @@
 <!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>FTP Stream — অ্যাডমিন</title>
+<meta name="robots" content="noindex,nofollow"><title>AS Stream — অ্যাডমিন</title>
 <style>
 :root{--bg:#070a12;--surface:#101625;--surface2:#161e33;--border:#26314f;--text:#f4f6ff;--muted:#a9b4d0;--gold:#f5c451;--cyan:#38d6e8;--green:#3ddc84;--red:#ff6b6b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,"Noto Sans Bengali",sans-serif;padding-bottom:96px}
@@ -28,7 +28,7 @@ input[type=checkbox]{width:24px;height:24px;accent-color:var(--gold)}
 .layoutRow{display:flex;gap:9px;align-items:center;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-top:8px}
 .layoutRow b{flex:1}.layoutRow button{background:#0b1120;color:var(--text);border:1px solid var(--border);border-radius:9px;padding:7px 10px;cursor:pointer}
 </style></head><body>
-<header><div class="top"><div class="logo">▶</div><b>FTP Stream</b><span class="badge">অ্যাডমিন</span>
+<header><div class="top"><div class="logo">▶</div><b>AS Stream</b><span class="badge">অ্যাডমিন</span>
 <span style="margin-left:auto"></span><button class="btn2" onclick="loadConfig()">↻ আবার লোড</button></div></header>
 <div class="wrap">
 <div class="stats">
@@ -140,7 +140,7 @@ function collect(){
  c.noticeEnabled=$('noticeEnabled').checked;c.maintenanceMode=$('maintenanceMode').checked;c.forceUpdate=$('forceUpdate').checked;
  c.defaultSource=$('defaultSource').value;c.sponsorEnabled=false;
  c.homeLayoutOrder=order.slice();c.hiddenHomeSections=Object.keys(hidden).filter(function(k){return hidden[k]});
- c.appName='FTP Stream';c.latestVersionName=c.mobileLatestVersionName;c.updateUrl='https://alamin589170.github.io/ftp-app/';
+ c.appName='AS Stream';c.latestVersionName=c.mobileLatestVersionName;c.updateUrl='https://alamin589170.github.io/ftp-app/';
  return c;
 }
 function downloadConfig(){
