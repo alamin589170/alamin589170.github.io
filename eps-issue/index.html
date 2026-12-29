@@ -12,7 +12,10 @@ h1{font-size:26px;margin:8px 0 4px}.sub{color:#b9c6ea;font-size:14px;line-height
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:18px 0}
 .card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:14px;text-align:center}
 .num{font-size:26px;font-weight:800;line-height:1.1}.lbl{color:#b9c6ea;font-size:12.5px;margin-top:4px;line-height:1.45}
-.note{background:rgba(255,196,0,.12);border:1px solid rgba(255,196,0,.35);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.6;margin:12px 0}
+.latest{background:rgba(53,208,127,.12);border:1px solid rgba(53,208,127,.4);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.65;margin:14px 0 4px}
+.latest b{color:#35d07f}
+.secrow{display:flex;justify-content:space-between;gap:10px;padding:10px 2px;border-bottom:1px solid rgba(255,255,255,.1);font-size:14.5px;line-height:1.55}
+.secrow .r{text-align:right;white-space:nowrap}
 h2{font-size:18px;margin:26px 0 10px}
 input{width:100%;padding:14px 16px;border-radius:28px;border:none;font-size:16px;background:rgba(255,255,255,.12);color:#fff;outline:none}
 input::placeholder{color:#93a5d4}
@@ -33,23 +36,27 @@ button.more{width:100%;padding:12px;border-radius:14px;border:1px solid rgba(255
 <body>
 <div class="wrap">
 <h1>🇰🇷 EPS ইস্যু আপডেট</h1>
-<div class="sub" id="src">BOESL থেকে সর্বশেষ তথ্য আনা হচ্ছে…</div>
+<div class="sub">এ যাবৎ মোট ইস্যু ও রোস্টারের সর্বশেষ অবস্থা</div>
+<div class="latest" id="latest">সর্বশেষ আপডেট আনা হচ্ছে…</div>
+<div class="sub" id="src" style="margin-top:8px"></div>
 <div class="grid">
 <div class="card"><div class="num" id="rtotal">—</div><div class="lbl">মোট রোস্টার তালিকা</div></div>
-<div class="card"><div class="num" id="rissued" style="color:#35d07f">—</div><div class="lbl">✓ নিশ্চিত ইস্যু হয়েছে</div></div>
-<div class="card"><div class="num" id="rremain">—</div><div class="lbl">বাকি</div></div>
+<div class="card"><div class="num" id="rissued" style="color:#35d07f">—</div><div class="lbl">এ যাবৎ নিশ্চিত ইস্যু</div></div>
+<div class="card"><div class="num" id="rremain">—</div><div class="lbl">ইস্যু বাকি</div></div>
 </div>
+<h2>📊 ব্যাচ অনুযায়ী ইস্যুর হিসাব</h2>
+<div id="secsum"></div>
 <h2>🔎 নাম দিয়ে খুঁজুন</h2>
-<input id="q" type="search" placeholder="নাম লিখুন (যেমন: AMIN MD AL)">
+<input id="q" type="search" placeholder="নাম, সিরিয়াল বা রেফারেন্স নম্বর লিখুন">
 <div id="results"></div>
 <h2>📋 ব্যাচ / সেকশন অনুযায়ী তালিকা</h2>
 <div class="tabs" id="tabs"></div>
 <div id="secbox"></div>
 <div id="list"></div>
 <button class="more" id="more" style="display:none">আরো দেখুন</button>
-<div class="note" id="ccvi">CCVI সম্পর্কে তথ্য আনা হচ্ছে…</div>
 <h2>🧾 Job Offer তালিকা (BOESL Excel)</h2>
 <div class="sub" id="josum"></div>
+<div class="meta" id="ccvi" style="margin-top:6px"></div>
 <div id="batches"></div>
 <div class="foot">
 যাচাইয়ের নিয়ম: রেফারেন্স নম্বর, অথবা নাম+জন্ম তারিখ, অথবা নাম+সিরিয়াল মিললেই ✓ নিশ্চিত।
@@ -66,6 +73,8 @@ const RAW='https://raw.githubusercontent.com/alamin589170/k-learn-studio/main/da
 let roster=null,cur='skill11',shown=100;
 const statusHtml=s=>s===2?'<span class="ok">✓ ইস্যু হয়েছে</span>':s===1?'<span class="maybe">সম্ভাব্য — যাচাই বাকি</span>':'<span class="wait">অপেক্ষমাণ</span>';
 const secLabel=id=>(roster.sections.find(s=>s.id===id)||{}).label||id;
+const dobFmt=d=>{if(!d||d.length<10)return '';const a=d.split('-');return bn(a[2])+'/'+bn(a[1])+'/'+bn(a[0]);};
+const personMeta=p=>'সিরিয়াল: '+bn(p[1])+(p[6]?' · রেফারেন্স: '+p[6]:'')+(p[7]?' · জন্ম তারিখ: '+dobFmt(p[7]):'')+(p[5]?' · '+p[5]:'');
 function renderList(){
   const sec=roster.sections.find(s=>s.id===cur);
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.id===cur));
@@ -79,7 +88,7 @@ function renderList(){
     '<div class="bar"><div style="width:'+pct+'%"></div></div></div>';
   const ps=roster.people.filter(p=>p[0]===cur);
   document.getElementById('list').innerHTML=ps.slice(0,shown).map(p=>
-    '<div class="row">'+bn(p[1])+'. '+p[2]+' — '+statusHtml(p[4])+(p[5]?'<div class="meta">'+p[5]+'</div>':'')+'</div>').join('');
+    '<div class="row"><b>'+p[2]+'</b> — '+statusHtml(p[4])+'<div class="meta">'+personMeta(p)+'</div></div>').join('');
   document.getElementById('more').style.display=ps.length>shown?'block':'none';
 }
 document.getElementById('more').onclick=()=>{shown+=200;renderList();};
@@ -89,6 +98,11 @@ fetch(RAW+'eps-roster.json?t='+Date.now()).then(r=>r.json()).then(d=>{
   document.getElementById('rtotal').textContent=bn(tot);
   document.getElementById('rissued').textContent='✓ '+bn(iss);
   document.getElementById('rremain').textContent=bn(tot-iss);
+  document.getElementById('secsum').innerHTML=d.sections.filter(s=>s.total>0).map(s=>{
+    const pct=s.total?Math.round(s.issued/s.total*100):0;
+    return '<div class="secrow"><span><b>'+s.label+'</b><br><span class="meta">মোট '+bn(s.total)+' জন</span></span>'+
+      '<span class="r"><span class="ok">✓ ইস্যু '+bn(s.issued)+' জন</span> ('+bn(pct)+'%)<br><span class="meta">বাকি '+bn(s.remaining)+' জন</span></span></div>';
+  }).join('')+(d.batch13?'<div class="secrow"><span><b>১৩তম ব্যাচ (স্কিল টেস্ট)</b><br><span class="meta">নামের তালিকা BOESL প্রকাশ করেনি</span></span><span class="r">নির্বাচিত '+bn(d.batch13.total)+' জন</span></div>':'');
   document.getElementById('tabs').innerHTML=d.sections.map(s=>
     '<button class="tab" data-id="'+s.id+'">'+s.label+'</button>').join('');
   document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{cur=t.dataset.id;shown=100;renderList();});
@@ -97,16 +111,25 @@ fetch(RAW+'eps-roster.json?t='+Date.now()).then(r=>r.json()).then(d=>{
 fetch(RAW+'eps-issue.json?t='+Date.now()).then(r=>r.json()).then(d=>{
   document.getElementById('src').textContent=d.title+(d.source_updated?' · BOESL হালনাগাদ: '+d.source_updated:'');
   document.getElementById('josum').textContent='মোট জব অফার পাওয়া '+bn(d.total)+' জন · কোরিয়ায় প্রবেশের তারিখ পেয়েছেন '+bn(d.flight_entry)+' জন';
-  document.getElementById('ccvi').innerHTML='⚠️ <b>CCVI:</b> BOESL-এর ফাইলে CCVI ইস্যুর আলাদা তালিকা/সংখ্যা থাকে না। শুধু <b>'+bn(d.ccvi_notes)+' জনের</b> পাশে CCVI বাতিল/প্রত্যাখ্যানের নোট আছে।';
+  document.getElementById('ccvi').textContent='CCVI: BOESL-এর ফাইলে আলাদা CCVI ইস্যুর সংখ্যা প্রকাশিত হয় না; '+bn(d.ccvi_notes)+' জনের ক্ষেত্রে CCVI বাতিল/প্রত্যাখ্যানের নোট রয়েছে।';
+  const bs=d.batches||[];
+  const pending=bs.filter(b=>b.name.includes('পরবর্তীতে'));
+  const dated=bs.filter(b=>/20\d\d/.test(b.name));
+  const lastDated=dated[dated.length-1];
+  let latestHtml='<b>সর্বশেষ আপডেট</b>'+(d.source_updated?' · BOESL হালনাগাদ: '+d.source_updated:'');
+  if(pending.length)latestHtml+='<br>সর্বশেষ ব্যাচ (প্রশিক্ষণের তারিখ পরে জানানো হবে): <b>'+bn(pending[pending.length-1].count)+' জন</b>';
+  if(lastDated)latestHtml+='<br>সর্বশেষ প্রশিক্ষণ ব্যাচ ('+lastDated.name+'): <b>'+bn(lastDated.count)+' জন</b>';
+  latestHtml+='<br>এ যাবৎ মোট জব অফার পেয়েছেন: <b>'+bn(d.total)+' জন</b> · কোরিয়ায় প্রবেশের তারিখ পেয়েছেন: <b>'+bn(d.flight_entry)+' জন</b>';
+  document.getElementById('latest').innerHTML=latestHtml;
   document.getElementById('batches').innerHTML=d.batches.slice().reverse().map(b=>
     '<div class="batch"><span>'+b.name+'</span><b>'+bn(b.count)+' জন</b></div>').join('');
 }).catch(()=>{});
 document.getElementById('q').addEventListener('input',e=>{
   const t=e.target.value.trim().toUpperCase(),box=document.getElementById('results');
   if(!roster||t.length<3){box.innerHTML='';return;}
-  const hits=roster.people.filter(p=>p[2].includes(t)).slice(0,50);
+  const hits=roster.people.filter(p=>p[2].includes(t)||String(p[1])===t||(p[6]&&p[6].includes(t))).slice(0,50);
   box.innerHTML=hits.length?hits.map(p=>'<div class="row"><b>'+p[2]+'</b> — '+statusHtml(p[4])+
-    '<div class="meta">'+secLabel(p[0])+' · সিরিয়াল '+bn(p[1])+'</div></div>').join('')
+    '<div class="meta">'+secLabel(p[0])+' · '+personMeta(p)+'</div></div>').join('')
     :'<div class="row">এই নামে রোস্টার তালিকায় কাউকে পাওয়া যায়নি। নামের বানান ইংরেজিতে লিখে দেখুন।</div>';
 });
 </script>
