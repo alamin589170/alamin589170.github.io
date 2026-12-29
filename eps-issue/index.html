@@ -9,13 +9,17 @@
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(160deg,#0b1026,#12204a 55%,#0b2a3a);color:#f2f5ff;min-height:100vh}
 .wrap{max-width:720px;margin:0 auto;padding:20px 16px 48px}
 h1{font-size:26px;margin:8px 0 4px}.sub{color:#b9c6ea;font-size:14px;line-height:1.5}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:18px 0}
-.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:14px;text-align:center}
-.num{font-size:26px;font-weight:800;line-height:1.1}.lbl{color:#b9c6ea;font-size:12.5px;margin-top:4px;line-height:1.45}
-.latest{background:rgba(53,208,127,.12);border:1px solid rgba(53,208,127,.4);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.65;margin:14px 0 4px}
+.latest{background:rgba(53,208,127,.12);border:1px solid rgba(53,208,127,.4);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.65;margin:0 0 14px}
 .latest b{color:#35d07f}
-.secrow{display:flex;justify-content:space-between;gap:10px;padding:10px 2px;border-bottom:1px solid rgba(255,255,255,.1);font-size:14.5px;line-height:1.55}
-.secrow .r{text-align:right;white-space:nowrap}
+.prop{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:16px;margin:14px 0}
+.prop .nums{display:flex;justify-content:space-between;gap:8px;font-size:14px;text-align:center}
+.prop .nums b{display:block;font-size:24px;line-height:1.2}
+.bar{height:12px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin-top:12px}
+.bar div{height:100%;background:#35d07f;border-radius:99px}
+.dept{padding:12px 2px;border-bottom:1px solid rgba(255,255,255,.1);font-size:14.5px;line-height:1.55}
+.dept .top{display:flex;justify-content:space-between;gap:10px}
+.dept .r{text-align:right;white-space:nowrap}
+.dept .bar{height:8px;margin-top:8px}
 h2{font-size:18px;margin:26px 0 10px}
 input{width:100%;padding:14px 16px;border-radius:28px;border:none;font-size:16px;background:rgba(255,255,255,.12);color:#fff;outline:none}
 input::placeholder{color:#93a5d4}
@@ -23,11 +27,13 @@ input::placeholder{color:#93a5d4}
 .tab{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#f2f5ff;border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer}
 .tab.on{background:#2f7bff;border-color:#2f7bff;font-weight:700}
 .sec{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:14px;margin-bottom:12px}
-.bar{height:8px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin-top:8px}
-.bar div{height:100%;background:#35d07f}
 .row{padding:8px 2px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14.5px;line-height:1.5}
 .ok{color:#35d07f;font-weight:700}.wait{color:#93a5d4}.maybe{color:#ffc400}
 .meta{color:#b9c6ea;font-size:12.5px}
+.pipe{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:10px 0}
+.step{flex:1 1 100px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:10px;text-align:center;font-size:12.5px;line-height:1.5}
+.step b{display:block;font-size:19px}
+.arrow{align-self:center;color:#93a5d4}
 .batch{display:flex;justify-content:space-between;gap:12px;padding:9px 2px;border-bottom:1px solid rgba(255,255,255,.1);font-size:14.5px}
 a{color:#8fd0ff}.foot{color:#93a5d4;font-size:12.5px;line-height:1.6;margin-top:28px}
 button.more{width:100%;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-size:15px;margin-top:12px;cursor:pointer}
@@ -35,29 +41,44 @@ button.more{width:100%;padding:12px;border-radius:14px;border:1px solid rgba(255
 </head>
 <body>
 <div class="wrap">
+<div class="latest" id="latest">সর্বশেষ আপডেট আনা হচ্ছে…</div>
 <h1>🇰🇷 EPS ইস্যু আপডেট</h1>
 <div class="sub">এ যাবৎ মোট ইস্যু ও রোস্টারের সর্বশেষ অবস্থা</div>
-<div class="latest" id="latest">সর্বশেষ আপডেট আনা হচ্ছে…</div>
-<div class="sub" id="src" style="margin-top:8px"></div>
-<div class="grid">
-<div class="card"><div class="num" id="rtotal">—</div><div class="lbl">মোট রোস্টার তালিকা</div></div>
-<div class="card"><div class="num" id="rissued" style="color:#35d07f">—</div><div class="lbl">এ যাবৎ নিশ্চিত ইস্যু</div></div>
-<div class="card"><div class="num" id="rremain">—</div><div class="lbl">ইস্যু বাকি</div></div>
+<div class="sub" id="src" style="margin-top:6px"></div>
+
+<div class="prop">
+<div class="nums">
+<div>মোট রোস্টার<b id="rtotal">—</b></div>
+<div>নিশ্চিত ইস্যু<b id="rissued" style="color:#35d07f">—</b></div>
+<div>ইস্যু বাকি<b id="rremain">—</b></div>
 </div>
-<h2>📊 ব্যাচ অনুযায়ী ইস্যুর হিসাব</h2>
+<div class="bar"><div id="propbar" style="width:0%"></div></div>
+<div class="meta" id="proplbl" style="margin-top:8px;text-align:center"></div>
+</div>
+
+<h2>📊 ডিপার্টমেন্ট অনুযায়ী ইস্যুর হিসাব</h2>
 <div id="secsum"></div>
-<h2>🔎 নাম দিয়ে খুঁজুন</h2>
-<input id="q" type="search" placeholder="নাম, সিরিয়াল বা রেফারেন্স নম্বর লিখুন">
+
+<h2>🧭 ধাপ অনুযায়ী অবস্থা</h2>
+<div class="pipe" id="pipe"></div>
+<div class="meta" id="pipenote"></div>
+
+<h2>🔎 নিজের অবস্থা খুঁজুন</h2>
+<input id="q" type="search" placeholder="নাম, জন্ম তারিখ, সিরিয়াল বা রেফারেন্স নম্বর লিখুন">
+<div class="meta" style="margin:6px 2px">জন্ম তারিখ লিখুন এভাবে: 23/09/1998 — ইংরেজি নামেও খোঁজা যাবে</div>
 <div id="results"></div>
-<h2>📋 ব্যাচ / সেকশন অনুযায়ী তালিকা</h2>
+
+<h2>📋 ডিপার্টমেন্ট অনুযায়ী নামের তালিকা</h2>
 <div class="tabs" id="tabs"></div>
 <div id="secbox"></div>
 <div id="list"></div>
 <button class="more" id="more" style="display:none">আরো দেখুন</button>
+
 <h2>🧾 Job Offer তালিকা (BOESL Excel)</h2>
 <div class="sub" id="josum"></div>
 <div class="meta" id="ccvi" style="margin-top:6px"></div>
 <div id="batches"></div>
+
 <div class="foot">
 যাচাইয়ের নিয়ম: রেফারেন্স নম্বর, অথবা নাম+জন্ম তারিখ, অথবা নাম+সিরিয়াল মিললেই ✓ নিশ্চিত।
 শুধু নাম মিললে এবং একই নাম একাধিক থাকলে "সম্ভাব্য — যাচাই বাকি" দেখানো হয়, ✓ দেওয়া হয় না।
@@ -69,46 +90,90 @@ BOESL আপডেট করলেই এই পেজে নতুন তথ্
 </div>
 <script>
 const bn=n=>Number(n).toLocaleString('bn-BD');
+const bnPct=x=>x.toFixed(1).replace(/[0-9]/g,d=>'০১২৩৪৫৬৭৮৯'[d]).replace('.',',')+'%';
 const RAW='https://raw.githubusercontent.com/alamin589170/k-learn-studio/main/data/';
-let roster=null,cur='skill11',shown=100;
+const DEPT={
+ skill11:{name:'ম্যানুফ্যাকচারিং',batch:'১১তম ভাষা পারদর্শী ব্যাচ, ২০২৪',color:'#3b82f6'},
+ fishery:{name:'মৎস্য',batch:'১১তম ভাষা পারদর্শী ব্যাচ, ২০২৪',color:'#06b6d4'},
+ construction:{name:'নির্মাণ',batch:'১১তম ভাষা পারদর্শী ব্যাচ, ২০২৪',color:'#f59e0b'},
+ shipbuilding:{name:'জাহাজ নির্মাণ / ওয়েল্ডিং',batch:'১১তম ভাষা পারদর্শী ব্যাচ, ২০২৪',color:'#a855f7'},
+ lottery12:{name:'লটারি (ম্যানুফ্যাকচারিং)',batch:'১২তম লটারি ব্যাচ, ২০২৪',color:'#22c55e'},
+ batch13:{name:'১৩তম ব্যাচ',batch:'স্কিল টেস্ট, ২০২৬',color:'#ec4899'}
+};
+const ORDER=['skill11','fishery','construction','shipbuilding','lottery12','batch13'];
+let roster=null,issue=null,cur='skill11',shown=100;
 const statusHtml=s=>s===2?'<span class="ok">✓ ইস্যু হয়েছে</span>':s===1?'<span class="maybe">সম্ভাব্য — যাচাই বাকি</span>':'<span class="wait">অপেক্ষমাণ</span>';
-const secLabel=id=>(roster.sections.find(s=>s.id===id)||{}).label||id;
+const deptLabel=id=>DEPT[id]?DEPT[id].name+' — '+DEPT[id].batch:id;
 const dobFmt=d=>{if(!d||d.length<10)return '';const a=d.split('-');return bn(a[2])+'/'+bn(a[1])+'/'+bn(a[0]);};
-const personMeta=p=>'সিরিয়াল: '+bn(p[1])+(p[6]?' · রেফারেন্স: '+p[6]:'')+(p[7]?' · জন্ম তারিখ: '+dobFmt(p[7]):'')+(p[5]?' · '+p[5]:'');
+const ageOf=d=>{if(!d||d.length<10)return '';const b=new Date(d+'T00:00:00'),n=new Date();let a=n.getFullYear()-b.getFullYear();if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate()))a--;return ' (বয়স '+bn(a)+' বছর)';};
+const personMeta=p=>'সিরিয়াল: '+bn(p[1])+(p[6]?' · রেফারেন্স: '+p[6]:'')+(p[7]?' · জন্ম তারিখ: '+dobFmt(p[7])+ageOf(p[7]):'')+(p[5]?' · '+p[5]:'');
+function trainingOf(p){
+  if(!issue||!issue.people||p[4]!==2||!p[7])return '';
+  const dm=p[7].slice(8,10)+'/'+p[7].slice(5,7);
+  const hits=issue.people.filter(x=>x[1]===p[2]&&String(x[3]).startsWith(dm));
+  if(hits.length!==1)return '';
+  const h=hits[0];let s='';
+  if(h[4])s+=' · প্রশিক্ষণ ব্যাচ: '+h[4];
+  if(h[5])s+=' · কোরিয়া প্রবেশ: '+h[5];
+  return s;
+}
 function renderList(){
   const sec=roster.sections.find(s=>s.id===cur);
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.id===cur));
   if(cur==='batch13'){
-    document.getElementById('secbox').innerHTML='<div class="sec"><b>'+sec.label+'</b><div class="meta" style="margin-top:6px">'+roster.batch13.note+'</div></div>';
+    document.getElementById('secbox').innerHTML='<div class="sec"><b>'+deptLabel('batch13')+'</b><div class="meta" style="margin-top:6px">'+roster.batch13.note+'</div></div>';
     document.getElementById('list').innerHTML='';document.getElementById('more').style.display='none';return;
   }
-  const pct=sec.total?Math.round(sec.issued/sec.total*100):0;
-  document.getElementById('secbox').innerHTML='<div class="sec"><b>'+sec.label+'</b>'+
-    '<div class="meta">মোট '+bn(sec.total)+' জন · <span class="ok">✓ ইস্যু '+bn(sec.issued)+' জন</span> · সম্ভাব্য '+bn(sec.possible)+' জন · বাকি '+bn(sec.remaining)+' জন ('+bn(pct)+'%)</div>'+
-    '<div class="bar"><div style="width:'+pct+'%"></div></div></div>';
+  const pct=sec.total?sec.issued/sec.total*100:0;
+  document.getElementById('secbox').innerHTML='<div class="sec"><b>'+deptLabel(cur)+'</b>'+
+    '<div class="meta">মোট '+bn(sec.total)+' জন · <span class="ok">✓ ইস্যু '+bn(sec.issued)+' জন</span> ('+bnPct(pct)+') · সম্ভাব্য '+bn(sec.possible)+' জন · বাকি '+bn(sec.remaining)+' জন</div>'+
+    '<div class="bar" style="height:8px"><div style="width:'+pct+'%;background:'+DEPT[cur].color+'"></div></div></div>';
   const ps=roster.people.filter(p=>p[0]===cur);
   document.getElementById('list').innerHTML=ps.slice(0,shown).map(p=>
-    '<div class="row"><b>'+p[2]+'</b> — '+statusHtml(p[4])+'<div class="meta">'+personMeta(p)+'</div></div>').join('');
+    '<div class="row"><b>'+p[2]+'</b> — '+statusHtml(p[4])+'<div class="meta">'+personMeta(p)+trainingOf(p)+'</div></div>').join('');
   document.getElementById('more').style.display=ps.length>shown?'block':'none';
 }
 document.getElementById('more').onclick=()=>{shown+=200;renderList();};
+function renderPipe(){
+  if(!roster)return;
+  const tot=roster.sections.reduce((a,s)=>a+s.total,0),iss=roster.sections.reduce((a,s)=>a+s.issued,0);
+  const jo=issue?issue.total:null,fl=issue?issue.flight_entry:null,cc=issue?issue.ccvi_notes:null;
+  const steps=[
+    ['রোস্টার',bn(tot)+' জন'],
+    ['নিশ্চিত ইস্যু','✓ '+bn(iss)+' জন'],
+    ['প্রশিক্ষণ ব্যাচে নাম',jo!==null?bn(jo)+' জন':'—'],
+    ['CCVI',cc!==null?'বাতিল নোট '+bn(cc)+'টি':'—'],
+    ['ফ্লাইট / কোরিয়া প্রবেশ',fl!==null?bn(fl)+' জন':'—']
+  ];
+  document.getElementById('pipe').innerHTML=steps.map((s,i)=>
+    (i?'<div class="arrow">→</div>':'')+'<div class="step">'+s[0]+'<b>'+s[1]+'</b></div>').join('');
+  document.getElementById('pipenote').textContent='প্রশিক্ষণ ব্যাচ ও ফ্লাইটের সংখ্যা BOESL Job Offer তালিকার মোট (সব ব্যাচ মিলিয়ে)। CCVI-র আলাদা ইস্যু সংখ্যা BOESL প্রকাশ করে না।';
+}
 fetch(RAW+'eps-roster.json?t='+Date.now()).then(r=>r.json()).then(d=>{
   roster=d;
   const tot=d.sections.reduce((a,s)=>a+s.total,0),iss=d.sections.reduce((a,s)=>a+s.issued,0);
+  const pct=tot?iss/tot*100:0;
   document.getElementById('rtotal').textContent=bn(tot);
   document.getElementById('rissued').textContent='✓ '+bn(iss);
   document.getElementById('rremain').textContent=bn(tot-iss);
-  document.getElementById('secsum').innerHTML=d.sections.filter(s=>s.total>0).map(s=>{
-    const pct=s.total?Math.round(s.issued/s.total*100):0;
-    return '<div class="secrow"><span><b>'+s.label+'</b><br><span class="meta">মোট '+bn(s.total)+' জন</span></span>'+
-      '<span class="r"><span class="ok">✓ ইস্যু '+bn(s.issued)+' জন</span> ('+bn(pct)+'%)<br><span class="meta">বাকি '+bn(s.remaining)+' জন</span></span></div>';
-  }).join('')+(d.batch13?'<div class="secrow"><span><b>১৩তম ব্যাচ (স্কিল টেস্ট)</b><br><span class="meta">নামের তালিকা BOESL প্রকাশ করেনি</span></span><span class="r">নির্বাচিত '+bn(d.batch13.total)+' জন</span></div>':'');
-  document.getElementById('tabs').innerHTML=d.sections.map(s=>
-    '<button class="tab" data-id="'+s.id+'">'+s.label+'</button>').join('');
+  document.getElementById('propbar').style.width=pct+'%';
+  document.getElementById('proplbl').textContent='মোট রোস্টারের '+bnPct(pct)+' নিশ্চিত ইস্যু হয়েছে · বাকি '+bn(tot-iss)+' জন অপেক্ষমাণ';
+  const byId={};d.sections.forEach(s=>byId[s.id]=s);
+  document.getElementById('secsum').innerHTML=ORDER.map(id=>{
+    if(id==='batch13')return '<div class="dept"><div class="top"><span><b>'+DEPT.batch13.name+'</b><br><span class="meta">'+DEPT.batch13.batch+' · নামের তালিকা BOESL প্রকাশ করেনি</span></span><span class="r">নির্বাচিত <b>'+bn(d.batch13.total)+' জন</b></span></div></div>';
+    const s=byId[id];if(!s)return '';
+    const p=s.total?s.issued/s.total*100:0;
+    return '<div class="dept"><div class="top"><span><b>'+DEPT[id].name+'</b><br><span class="meta">'+DEPT[id].batch+' · মোট '+bn(s.total)+' জন</span></span>'+
+      '<span class="r"><span class="ok">✓ ইস্যু '+bn(s.issued)+' জন</span> ('+bnPct(p)+')<br><span class="meta">বাকি '+bn(s.remaining)+' জন</span></span></div>'+
+      '<div class="bar"><div style="width:'+p+'%;background:'+DEPT[id].color+'"></div></div></div>';
+  }).join('');
+  document.getElementById('tabs').innerHTML=ORDER.map(id=>
+    '<button class="tab" data-id="'+id+'">'+DEPT[id].name+'</button>').join('');
   document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{cur=t.dataset.id;shown=100;renderList();});
-  renderList();
+  renderList();renderPipe();
 }).catch(()=>{document.getElementById('src').textContent='তথ্য আনা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।';});
 fetch(RAW+'eps-issue.json?t='+Date.now()).then(r=>r.json()).then(d=>{
+  issue=d;
   document.getElementById('src').textContent=d.title+(d.source_updated?' · BOESL হালনাগাদ: '+d.source_updated:'');
   document.getElementById('josum').textContent='মোট জব অফার পাওয়া '+bn(d.total)+' জন · কোরিয়ায় প্রবেশের তারিখ পেয়েছেন '+bn(d.flight_entry)+' জন';
   document.getElementById('ccvi').textContent='CCVI: BOESL-এর ফাইলে আলাদা CCVI ইস্যুর সংখ্যা প্রকাশিত হয় না; '+bn(d.ccvi_notes)+' জনের ক্ষেত্রে CCVI বাতিল/প্রত্যাখ্যানের নোট রয়েছে।';
@@ -123,14 +188,21 @@ fetch(RAW+'eps-issue.json?t='+Date.now()).then(r=>r.json()).then(d=>{
   document.getElementById('latest').innerHTML=latestHtml;
   document.getElementById('batches').innerHTML=d.batches.slice().reverse().map(b=>
     '<div class="batch"><span>'+b.name+'</span><b>'+bn(b.count)+' জন</b></div>').join('');
+  renderPipe();if(roster)renderList();
 }).catch(()=>{});
 document.getElementById('q').addEventListener('input',e=>{
-  const t=e.target.value.trim().toUpperCase(),box=document.getElementById('results');
-  if(!roster||t.length<3){box.innerHTML='';return;}
-  const hits=roster.people.filter(p=>p[2].includes(t)||String(p[1])===t||(p[6]&&p[6].includes(t))).slice(0,50);
+  const raw=e.target.value.trim(),box=document.getElementById('results');
+  if(!roster||raw.length<3){box.innerHTML='';return;}
+  const en=raw.replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
+  const t=en.toUpperCase();
+  const dm=en.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/);
+  const iso=dm?dm[3]+'-'+dm[2].padStart(2,'0')+'-'+dm[1].padStart(2,'0'):null;
+  const hits=roster.people.filter(p=>
+    p[2].includes(t)||String(p[1])===en||(p[6]&&p[6].toUpperCase().includes(t))||
+    (iso&&p[7]===iso)||(p[7]&&p[7]===en)).slice(0,50);
   box.innerHTML=hits.length?hits.map(p=>'<div class="row"><b>'+p[2]+'</b> — '+statusHtml(p[4])+
-    '<div class="meta">'+secLabel(p[0])+' · '+personMeta(p)+'</div></div>').join('')
-    :'<div class="row">এই নামে রোস্টার তালিকায় কাউকে পাওয়া যায়নি। নামের বানান ইংরেজিতে লিখে দেখুন।</div>';
+    '<div class="meta">'+deptLabel(p[0])+' · '+personMeta(p)+trainingOf(p)+'</div></div>').join('')
+    :'<div class="row">এই তথ্যে রোস্টার তালিকায় কাউকে পাওয়া যায়নি। নাম ইংরেজিতে, অথবা জন্ম তারিখ 23/09/1998 এভাবে লিখে দেখুন।</div>';
 });
 </script>
 </body>
