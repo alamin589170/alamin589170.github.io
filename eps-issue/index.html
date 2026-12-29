@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EPS ইস্যু আপডেট — K-Learn Studio</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:linear-gradient(160deg,#0b1026,#12204a 55%,#0b2a3a);color:#f2f5ff;min-height:100vh}
+  .wrap{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+  h1{font-size:26px;margin:8px 0 4px}
+  .sub{color:#b9c6ea;font-size:14px;line-height:1.5}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+  .card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+    border-radius:18px;padding:16px}
+  .num{font-size:32px;font-weight:800;line-height:1.1}
+  .lbl{color:#b9c6ea;font-size:13px;margin-top:4px;line-height:1.45}
+  .note{background:rgba(255,196,0,.12);border:1px solid rgba(255,196,0,.35);
+    border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.6;margin:12px 0}
+  h2{font-size:18px;margin:26px 0 10px}
+  input{width:100%;padding:14px 16px;border-radius:28px;border:none;font-size:16px;
+    background:rgba(255,255,255,.12);color:#fff;outline:none}
+  input::placeholder{color:#93a5d4}
+  .row{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+    border-radius:14px;padding:12px 14px;margin-top:10px;line-height:1.55}
+  .name{font-weight:700;font-size:16px}
+  .meta{color:#b9c6ea;font-size:13px}
+  .batch{display:flex;justify-content:space-between;gap:12px;padding:9px 2px;
+    border-bottom:1px solid rgba(255,255,255,.1);font-size:14.5px}
+  .batch b{white-space:nowrap}
+  a{color:#8fd0ff}
+  .foot{color:#93a5d4;font-size:12.5px;line-height:1.6;margin-top:28px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🇰🇷 EPS ইস্যু আপডেট</h1>
+  <div class="sub" id="src">BOESL থেকে সর্বশেষ তথ্য আনা হচ্ছে…</div>
+
+  <div class="grid">
+    <div class="card"><div class="num" id="total">—</div>
+      <div class="lbl">মোট জব অফার পাওয়া প্রার্থী<br>(৩ জানুয়ারি ২০২৫ থেকে তালিকায়)</div></div>
+    <div class="card"><div class="num" id="latest">—</div>
+      <div class="lbl" id="latestLbl">সর্বশেষ ব্যাচ</div></div>
+    <div class="card"><div class="num" id="pending">—</div>
+      <div class="lbl">প্রশিক্ষণের তারিখ পরে জানানো হবে<br>(সবচেয়ে নতুন নামগুলো)</div></div>
+    <div class="card"><div class="num" id="flight">—</div>
+      <div class="lbl">কোরিয়ায় প্রবেশের (Entry) তারিখ পেয়েছেন</div></div>
+  </div>
+
+  <div class="note" id="ccvi">CCVI সম্পর্কে তথ্য আনা হচ্ছে…</div>
+
+  <h2>🔎 নাম দিয়ে খুঁজুন</h2>
+  <input id="q" type="search" placeholder="নাম বা রেজিস্ট্রেশন নম্বর লিখুন (যেমন: AMIN)">
+  <div id="results"></div>
+
+  <h2>📋 প্রশিক্ষণ ব্যাচ অনুযায়ী</h2>
+  <div id="batches"></div>
+
+  <div class="foot">
+    তথ্যের উৎস: BOESL-এর অফিসিয়াল Job Offer Notice ফাইল।
+    BOESL ফাইল আপডেট করলেই এই পেজে নতুন তথ্য চলে আসে (সর্বোচ্চ ৩০ মিনিটের মধ্যে)।<br>
+    <a href="https://boesl.gov.bd/pages/reports/69c65d08cfb39a5db518af82">BOESL-এর মূল পেজ</a>
+    · Alamin ভাইয়ের K-Learn Studio
+  </div>
+</div>
+<script>
+const bn = n => Number(n).toLocaleString('bn-BD');
+let people = [];
+fetch('https://raw.githubusercontent.com/alamin589170/k-learn-studio/main/data/eps-issue.json?t=' + Date.now())
+  .then(r => r.json())
+  .then(d => {
+    people = d.people;
+    document.getElementById('total').textContent = bn(d.total) + ' জন';
+    document.getElementById('flight').textContent = bn(d.flight_entry) + ' জন';
+    const real = d.batches.filter(b => /\d{4}/.test(b.name));
+    const last = real[real.length - 1];
+    document.getElementById('latest').textContent = bn(last.count) + ' জন';
+    document.getElementById('latestLbl').innerHTML =
+      'সর্বশেষ প্রশিক্ষণ ব্যাচ<br>(' + last.name + ')';
+    const pend = d.batches.find(b => b.name.includes('পরবর্তীতে'));
+    document.getElementById('pending').textContent = bn(pend ? pend.count : 0) + ' জন';
+    document.getElementById('ccvi').innerHTML =
+      '⚠️ <b>CCVI:</b> BOESL-এর এই ফাইলে CCVI ইস্যুর আলাদা তালিকা/সংখ্যা দেওয়া থাকে না। ' +
+      'শুধু <b>' + bn(d.ccvi_notes) + ' জনের</b> পাশে CCVI বাতিল/প্রত্যাখ্যানের নোট আছে। ' +
+      'নিজের নাম খুঁজলে পাশে নোট থাকলে সেখানে দেখা যাবে।';
+    document.getElementById('src').textContent =
+      d.title + (d.source_updated ? ' · BOESL হালনাগাদ: ' + d.source_updated : '');
+    document.getElementById('batches').innerHTML =
+      d.batches.slice().reverse().map(b =>
+        '<div class="batch"><span>' + b.name + '</span><b>' + bn(b.count) + ' জন</b></div>'
+      ).join('');
+  })
+  .catch(() => {
+    document.getElementById('src').textContent =
+      'তথ্য আনা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।';
+  });
+
+document.getElementById('q').addEventListener('input', e => {
+  const t = e.target.value.trim().toUpperCase();
+  const box = document.getElementById('results');
+  if (t.length < 3) { box.innerHTML = ''; return; }
+  const hits = people.filter(p =>
+    p[1].toUpperCase().includes(t) || p[2].toUpperCase().includes(t)).slice(0, 50);
+  box.innerHTML = hits.length
+    ? hits.map(p =>
+        '<div class="row"><div class="name">' + p[1] + '</div>' +
+        '<div class="meta">রেজি: ' + p[2] + ' · জন্ম: ' + p[3] + ' · ক্রম: ' + bn(p[0]) + '</div>' +
+        '<div class="meta">প্রশিক্ষণ: ' + p[4] +
+        (p[5] ? ' · ' + p[5] : '') + (p[6] ? ' · নোট: ' + p[6] : '') +
+        '</div></div>').join('')
+    : '<div class="row">এই নামে তালিকায় কাউকে পাওয়া যায়নি। নামের বানান ইংরেজিতে লিখে দেখুন।</div>';
+});
+</script>
+</body>
+</html>
