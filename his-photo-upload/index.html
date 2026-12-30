@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ডাউনলোড</title>
+<style>
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#eef4fb;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;box-sizing:border-box}
+button{width:100%;max-width:420px;padding:22px;font-size:22px;font-weight:700;color:#fff;background:#0b76d1;border:0;border-radius:18px;cursor:pointer;box-shadow:0 8px 30px rgba(0,60,120,.25)}
+button:disabled{background:#8ab6d9}
+</style></head><body>
+<button id="btn" onclick="downloadApp()">⬇ ডাউনলোড করুন</button>
+<script>
+const MANIFEST="manifest.json";
+const FILENAME="his-photo-upload-vVERSION.apk";
+let manifest=null;
+async function loadManifest(){
+  const r=await fetch(MANIFEST,{cache:"no-store"});
+  if(!r.ok) throw new Error("manifest");
+  manifest=await r.json();return manifest;
+}
+loadManifest().catch(()=>{});
+function partUrls(m){
+  if(m.apkUrl) return m.apkUrl.split("|");
+  const base=new URL(m.base||"",new URL(MANIFEST,location.href)).href;
+  const urls=[];for(let i=0;i<m.parts;i++)urls.push(base+"part-"+String(i).padStart(3,"0")+".b64");
+  return urls;
+}
+async function downloadApp(){
+  const btn=document.getElementById("btn");
+  btn.disabled=true;
+  try{
+    const m=manifest||await loadManifest();
+    const urls=partUrls(m),chunks=new Array(urls.length);let done=0,next=0;
+    async function worker(){
+      while(next<urls.length){const i=next++;
+        let ok=false;
+        for(let t=0;t<4&&!ok;t++){try{
+          const r=await fetch(urls[i]);if(!r.ok)throw 0;
+          const b64=(await r.text()).trim();
+          const bin=atob(b64),arr=new Uint8Array(bin.length);
+          for(let j=0;j<bin.length;j++)arr[j]=bin.charCodeAt(j);
+          chunks[i]=arr;ok=true;
+        }catch(e){await new Promise(s=>setTimeout(s,800));}}
+        if(!ok)throw new Error("part "+i);
+        done++;btn.textContent="ডাউনলোড হচ্ছে… "+Math.round(done*100/urls.length)+"%";
+      }
+    }
+    await Promise.all(Array.from({length:12},worker));
+    const blob=new Blob(chunks,{type:"application/vnd.android.package-archive"});
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download=FILENAME.replace("VERSION",m.versionName);
+    document.body.appendChild(a);a.click();a.remove();
+    btn.textContent="⬇ ডাউনলোড করুন";
+  }catch(e){
+    btn.textContent="আবার চাপ দিন";
+  }
+  btn.disabled=false;
+}
+</script></body></html>
