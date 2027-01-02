@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AS ভয়েস কিবোর্ড — অফলাইন বাংলা ভয়েস-টু-টেক্সট</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b1526">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, "Noto Sans Bengali", sans-serif;
+         background:#0b1526; color:#fff; min-height:100dvh; }
+  main { max-width:640px; margin:0 auto; padding:24px 18px 40px; }
+  h1 { font-size:28px; margin:8px 0 4px; }
+  .sub { color:#cfe8ff; line-height:1.55; }
+  #mic { display:block; width:100%; margin:22px 0 10px; padding:22px;
+         font-size:24px; font-weight:700; color:#fff; background:#16a34a;
+         border:0; border-radius:28px; cursor:pointer; }
+  #mic.rec { background:#dc2626; }
+  #mic:disabled { opacity:.55; }
+  #status { min-height:24px; color:#facc15; font-size:15px; }
+  textarea { width:100%; min-height:170px; font-size:20px; line-height:1.6;
+             padding:14px; border-radius:16px; border:1px solid #2b4a73;
+             background:#1c2e4a; color:#fff; }
+  .row { display:flex; gap:10px; margin-top:12px; }
+  .row button { flex:1; padding:15px; font-size:17px; font-weight:600;
+                border:0; border-radius:16px; background:#0a84ff; color:#fff; cursor:pointer; }
+  .row button.ghost { background:#1c2e4a; }
+  .note { color:#9db9d6; font-size:13px; line-height:1.6; margin-top:22px; }
+  progress { width:100%; height:14px; display:none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🎙 AS ভয়েস কিবোর্ড</h1>
+  <p class="sub">সম্পূর্ণ অফলাইন বাংলা ভয়েস-টু-টেক্সট। প্রথমবার বাংলা মডেল
+  (~৩৮ MB) ডাউনলোড হবে, তারপর ইন্টারনেট ছাড়াই চলবে। আপনার কথা ডিভাইসের
+  বাইরে যাবে না। PC ও iPhone — দুটোতেই এই পেজ চলবে।</p>
+
+  <button id="mic">🎙 বলুন</button>
+  <progress id="bar" max="100" value="0"></progress>
+  <p id="status">প্রস্তুত হচ্ছে…</p>
+
+  <textarea id="out" placeholder="বলা কথা এখানে লেখা হবে…"></textarea>
+  <div class="row">
+    <button id="copy">📋 কপি করুন</button>
+    <button id="share" class="ghost">↗ শেয়ার</button>
+    <button id="clear" class="ghost">মুছুন</button>
+  </div>
+
+  <p class="note">ব্যবহার: 🎙 চাপ দিয়ে বাংলায় বলুন, আবার চাপ দিলে লেখা তৈরি হবে।
+  তারপর কপি করে যেকোনো অ্যাপে বসান। iPhone-এ Safari দিয়ে এই পেজ খুলে
+  Share → “Add to Home Screen” করলে অ্যাপের মতো আইকন হবে। Apple-এর নিয়মে
+  iPhone-এ বাইরে থেকে আসল কিবোর্ড এক্সটেনশন ইনস্টল করা যায় না, তাই iPhone-এর
+  পথ এই ওয়েব সংস্করণই।<br><br>
+  কৃতজ্ঞতা ও লাইসেন্স: Speech engine TinyASR by TelegramMessenger / dkaraush
+  (github.com/dkaraush/tinyasr), Apache License 2.0। মডেল trained primarily
+  on YODAS v3 (ESPnet, CC BY 3.0)। Silero VAD (MIT)। সংস্করণ 1.0</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
